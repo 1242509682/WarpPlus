@@ -12,7 +12,7 @@
 		<NuGetAuditSuppress Include="https://github.com/advisories/GHSA-6qmf-mmc7-6c2p" />
 		<NuGetAuditSuppress Include="https://github.com/advisories/GHSA-68w7-72jg-6qpp" />
 		<NuGetAuditSuppress Include="https://github.com/advisories/GHSA-447r-wph3-92pm" />
-		<PackageReference Include="TShock" Version="5.2.1" />
+		<PackageReference Include="TShock" Version="5.2.0" />
 	</ItemGroup>
 	<Target Name="PostBuild" AfterTargets="PostBuildEvent">
 	  <Exec Command="copy bin\Release\net6.0\WarpPlus.dll C:\Users\羽学\Desktop\TShock5\ServerPlugins&#xD;&#xA;del C:\Users\羽学\Desktop\TShock5\tshock\地标传送加强版.json&#xD;&#xA;taskkill /F /IM TShock.Server.exe&#xD;&#xA;" />
