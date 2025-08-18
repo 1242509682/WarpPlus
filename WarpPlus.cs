@@ -19,7 +19,7 @@ public class WarpPlus : TerrariaPlugin
     #region 插件信息
     public override string Name => "地标传送加强版";
     public override string Author => "羽学";
-    public override Version Version => new Version(1, 0, 1);
+    public override Version Version => new Version(1, 0, 2);
     public override string Description => "更好用的地标传送插件";
     #endregion
 
@@ -455,21 +455,29 @@ public class WarpPlus : TerrariaPlugin
             Names = visible
                 .Select((x, index) =>
                 {
-                    var w = x.warp;
-                    string baseText = $"{w.Name} - by:{w.Owner}[{(w.IsPrivate ? "私" : "公")}]";
-                    string displayText = x.isOwnerAdmin ? Utils.TextGradient(baseText) : baseText;
-                    return $"{index + 1}. {displayText}";
+                    string text = $"{x.warp.Name} - by:{x.warp.Owner}[{(x.warp.IsPrivate ? "私" : "公")}]";
+                    string Text2 = x.isOwnerAdmin ? Utils.TextGradient(text) : text;
+                    return $"{index + 1}. {Text2}";
                 });
         }
         else
         {
             Names = visible
-                .Where(x => !x.warp.IsPrivate)
+                .Where(x => !x.warp.IsPrivate)  // 只显示公开传送点
                 .Select((x, index) =>
                 {
                     string text = $"{x.warp.Name} - by:{x.warp.Owner}";
+
+                    // 如果是自己创建的，或者创建者是管理员，都高亮显示
                     if (x.isOwnerAdmin)
-                        text = Utils.TextGradient(text);
+                    {
+                        text = Utils.TextGradient(text) + "[管]";
+                    }
+                    else if (x.isOwner)
+                    {
+                        text = Utils.TextGradient(text) + "[自]";
+                    }
+
                     return $"{index + 1}. {text}";
                 });
         }
@@ -481,7 +489,7 @@ public class WarpPlus : TerrariaPlugin
             .ToList();
 
         // 分页发送
-        PaginationTools.SendPage(plr, page, PaginationTools.BuildLinesFromTerms(Names),
+        PaginationTools.SendPage(plr, page, PaginationTools.BuildLinesFromTerms(Names, separator: "\n"),
             new PaginationTools.Settings
             {
                 HeaderFormat = "传送点列表 ({0}/{1}):",
